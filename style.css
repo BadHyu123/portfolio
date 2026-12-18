@@ -97,6 +97,15 @@ svg { display: block; }
 .title h2 { font-size: clamp(16px, 1.7vw, 22px); font-weight: 400; margin-top: 12px; }
 .title h2 span { display: block; color: var(--shade); transform: rotate(3deg); margin-top: 2px; }
 
+/* CV sticker, top-right; outside .stage so it stays put (the open panel covers it) */
+.cv-link {
+  position: fixed; top: 18px; right: 22px; z-index: 2;
+  padding: 0 16px; font-size: clamp(18px, 2vw, 26px); text-decoration: none;
+  background: #fff; border: 3px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(4deg); transition: transform 0.25s var(--pop);
+}
+.cv-link:hover { transform: rotate(-3deg) scale(1.08); }
+
 .head-spot {
   position: relative;
   align-self: center;
@@ -356,7 +365,7 @@ body:has(.about:target) .pull { transform: translateX(120%); opacity: 0; pointer
 .badge-ai { background: rgba(196, 30, 30, 0.15); color: #ad1818; border-color: rgba(196, 30, 30, 0.5); }
 .badge-cv { background: rgba(14, 130, 180, 0.15); color: #0c6a94; border-color: rgba(14, 130, 180, 0.5); }
 .badge-fullstack { background: rgba(30, 140, 70, 0.15); color: #156d35; border-color: rgba(30, 140, 70, 0.5); }
-.badge-more { background: rgba(200, 130, 10, 0.15); color: #9c6304; border-color: rgba(200, 130, 10, 0.5); }
+.badge-work { background: rgba(200, 130, 10, 0.15); color: #9c6304; border-color: rgba(200, 130, 10, 0.5); }
 
 .card-title {
   font-size: 21px;
@@ -365,6 +374,7 @@ body:has(.about:target) .pull { transform: translateX(120%); opacity: 0; pointer
   margin: 0;
   line-height: 1.1;
 }
+.card-meta { font-size: 14px; color: #8c5d31; margin: -4px 0 0; }
 .card-desc {
   font-size: 15px;
   color: #5c3e22;
@@ -418,6 +428,7 @@ a:hover .wave > span[aria-hidden], button:hover .wave > span[aria-hidden] {
   .cols { grid-template-columns: 1fr; }
   .me { display: none; }
   .pull { top: auto; bottom: 22vh; }
+  .cv-link { right: auto; left: 14px; top: 14px; } /* clear of the "Thế" accents */
 }
 
 @media (prefers-reduced-motion: reduce) {
